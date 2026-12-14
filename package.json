@@ -1,0 +1,68 @@
+{
+    "name": "pi-zenmux",
+    "version": "0.1.0",
+    "type": "module",
+    "description": "ZenMux provider for pi: Responses or Anthropic Messages, live catalog with price tiers and pruning, quota and settings",
+    "license": "MIT",
+    "author": "Hsiao-nan Cheung",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/niheaven/pi-zenmux.git"
+    },
+    "keywords": [
+        "pi-package",
+        "pi",
+        "pi-coding-agent",
+        "extension",
+        "provider",
+        "zenmux",
+        "responses",
+        "anthropic-messages"
+    ],
+    "files": [
+        "extensions",
+        "src",
+        "README.md",
+        "LICENSE"
+    ],
+    "pi": {
+        "extensions": [
+            "./extensions/index.ts"
+        ]
+    },
+    "scripts": {
+        "test": "node --test tests/*.test.ts",
+        "typecheck": "tsc --noEmit",
+        "check": "biome check .",
+        "format": "biome format --write .",
+        "lint": "biome check ."
+    },
+    "engines": {
+        "node": ">=24"
+    },
+    "peerDependencies": {
+        "@earendil-works/pi-ai": "*",
+        "@earendil-works/pi-coding-agent": "*",
+        "@earendil-works/pi-tui": "*"
+    },
+    "peerDependenciesMeta": {
+        "@earendil-works/pi-ai": {
+            "optional": true
+        },
+        "@earendil-works/pi-coding-agent": {
+            "optional": true
+        }
+    },
+    "devDependencies": {
+        "@biomejs/biome": "2.6.9",
+        "@earendil-works/pi-ai": "^1.7.0",
+        "@earendil-works/pi-coding-agent": "^1.7.0",
+        "@earendil-works/pi-tui": "^1.7.0",
+        "@types/node": "^26.6.11",
+        "@types/proper-lockfile": "^4.1.4",
+        "typescript": "^7.0.2"
+    },
+    "dependencies": {
+        "proper-lockfile": "^4.1.2"
+    }
+}
