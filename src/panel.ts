@@ -85,7 +85,11 @@ export async function showPanel(
     ctx: ExtensionCommandContext,
     input: { title: string; lines: readonly string[] },
 ): Promise<void> {
-    if (!ctx.hasUI) return;
+    if (!ctx.hasUI) {
+        // No terminal to draw over: print the same lines as a notice.
+        ctx.ui.notify([input.title, ...input.lines].join("\n"), "info");
+        return;
+    }
     await ctx.ui.custom<void>((_tui, theme, _keybindings, done) => {
         const panel = new Panel(input.title, input.lines, theme, () =>
             done(undefined),
